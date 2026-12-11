@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: secureatm-flask
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: DATABASE_PATH
+        value: /var/data/secureatm.db
+    disk:
+      name: secureatm-data
+      mountPath: /var/data
+      sizeGB: 1
